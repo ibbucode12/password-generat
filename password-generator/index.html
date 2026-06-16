@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Password Generator</title>
+    <meta name="description" content="A futuristic, neon-styled password generator built with modern web technologies.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Background Animations -->
+    <div class="cyber-grid"></div>
+    <div class="background-circles">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+    
+    <main class="container">
+        <!-- Main Card -->
+        <div class="glass-card neon-border">
+            <header class="header">
+                <div class="shield-icon">
+                    <svg width="40" height="48" viewBox="0 0 40 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M20 0L0 8V22C0 33.1 8.5 43.4 20 48C31.5 43.4 40 33.1 40 22V8L20 0ZM20 22V43.8C11.1 39.5 4.4 31 4.4 22V11.2L20 4.6V22Z" fill="url(#paint0_linear)"/>
+                        <defs>
+                            <linearGradient id="paint0_linear" x1="0" y1="0" x2="40" y2="48" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00f3ff"/>
+                                <stop offset="1" stop-color="#bd00ff"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <h1 class="main-title">Password <span class="glow-text">Generator</span></h1>
+                <p class="subtitle">Secure your digital presence</p>
+            </header>
+
+            <div class="password-display">
+                <div class="password-text" id="password-output">p@$$w0rd_g3n3r@t0r!</div>
+                <div class="copy-btn-wrapper">
+                    <!-- Copy password button -->
+                    <button class="icon-btn" id="copy-btn" aria-label="Copy password">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings">
+                <div class="setting-group length-section">
+                    <label>
+                        Password Length
+                        <span class="length-val" id="length-val">16</span>
+                    </label>
+                    <input type="range" min="4" max="32" value="16" class="range-slider" id="length-slider">
+                </div>
+
+                <div class="options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span class="checkmark"></span>
+                        <span class="label-text">Include Uppercase Letters</span>
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span class="checkmark"></span>
+                        <span class="label-text">Include Lowercase Letters</span>
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="numbers" checked>
+                        <span class="checkmark"></span>
+                        <span class="label-text">Include Numbers</span>
+                    </label>
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="symbols" checked>
+                        <span class="checkmark"></span>
+                        <span class="label-text">Include Symbols</span>
+                    </label>
+                </div>
+
+                <div class="strength-section">
+                    <div class="strength-header">
+                        <span>Strength</span>
+                        <span class="strength-label" id="strength-label">Strong</span>
+                    </div>
+                    <div class="strength-bars">
+                        <div class="bar active"></div>
+                        <div class="bar active"></div>
+                        <div class="bar active"></div>
+                        <div class="bar active"></div>
+                    </div>
+                </div>
+
+                <!-- Advanced Options -->
+                <div class="advanced-options">
+                    <button class="toggle-advanced" id="toggle-advanced">
+                        <span>Advanced Options ⚙️</span>
+                    </button>
+                    <div class="advanced-content" id="advanced-content">
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="exclude-ambiguous">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Exclude Ambiguous (0,O,l,1,etc)</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="exclude-duplicate">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Exclude Duplicate Characters</span>
+                        </label>
+                        <label class="checkbox-container">
+                            <input type="checkbox" id="passphrase-mode">
+                            <span class="checkmark"></span>
+                            <span class="label-text">Passphrase Mode (Generate word-based keys)</span>
+                        </label>
+                        <div class="custom-chars-section">
+                            <label for="custom-chars">Custom Characters (Optional)</label>
+                            <input type="text" id="custom-chars" placeholder="Add additional characters" maxlength="50">
+                        </div>
+                        <div class="custom-chars-section">
+                            <label for="exclude-chars">Exclude Specific Characters (Optional)</label>
+                            <input type="text" id="exclude-chars" placeholder="Characters to avoid, e.g. @#$%" maxlength="50">
+                        </div>
+                        <div class="prefix-suffix-section">
+                            <div class="prefix-group">
+                                <label for="prefix-input">Prefix</label>
+                                <input type="text" id="prefix-input" placeholder="Start with..." maxlength="10">
+                            </div>
+                            <div class="suffix-group">
+                                <label for="suffix-input">Suffix</label>
+                                <input type="text" id="suffix-input" placeholder="End with..." maxlength="10">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button class="generate-btn" id="generate-btn">
+                    <span>Generate</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14"></path>
+                        <path d="M12 5l7 7-7 7"></path>
+                    </svg>
+                </button>
+                <button class="secondary-btn" id="multi-generate-btn" title="Generate 5 passwords">
+                    <span>Generate x5</span>
+                </button>
+                <button class="secondary-btn" id="history-toggle-btn" title="Show password history">
+                    <span>📋 History</span>
+                </button>
+            </div>
+
+            <!-- Password History Panel -->
+            <div class="history-panel" id="history-panel">
+                <div class="history-header">
+                    <h3>Recent Passwords</h3>
+                    <button class="clear-history-btn" id="clear-history-btn">Clear</button>
+                </div>
+                <div class="history-list" id="history-list">
+                    <p class="empty-message">No passwords generated yet</p>
+                </div>
+            </div>
+
+            <!-- Multiple Passwords Display -->
+            <div class="multi-passwords-container" id="multi-passwords-container"></div>
+            
+            <footer class="footer">
+                <p>Designed with <span class="heart">♥</span> by Antigravity</p>
+                <div class="footer-stats">
+                    <span id="pwd-counter">Passwords Generated: 0</span>
+                </div>
+            </footer>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
